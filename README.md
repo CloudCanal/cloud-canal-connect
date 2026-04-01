@@ -436,9 +436,9 @@ Subscribe to database events to automatically enable realtime updates.
 | ----------------------------- | ------------------------- | ----------------------- |
 | `db:{collection}:create`      | `{ record: RecordModel }` | Any record created      |
 | `db:{collection}:update`      | `{ record: RecordModel }` | Any record updated      |
-| `db:{collection}:delete`      | `{ id: string }`          | Any record deleted      |
+| `db:{collection}:delete`      | `{ record: RecordModel }` | Any record deleted      |
 | `db:{collection}:update:{id}` | `{ record: RecordModel }` | Specific record updated |
-| `db:{collection}:delete:{id}` | `{ id: string }`          | Specific record deleted |
+| `db:{collection}:delete:{id}` | `{ record: RecordModel }` | Specific record deleted |
 
 **Examples:**
 
@@ -457,8 +457,8 @@ cc.events.on('db:posts:update:abc123', ({ record }) => {
     console.log('Post abc123 was updated:', record.title);
 });
 
-cc.events.on('db:posts:delete:abc123', ({ id }) => {
-    console.log('Post abc123 was deleted');
+cc.events.on('db:posts:delete:abc123', ({ record }) => {
+    console.log('Post abc123 was deleted:', record.id);
 });
 ```
 
